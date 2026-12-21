@@ -29,8 +29,8 @@
 .opt { font-weight: 400; color: var(--muted); font-size: var(--text-sm); }
 .hint { color: var(--muted); font-size: var(--text-sm); margin: var(--space-2) 0 0; }
 .hint:empty { display: none; }
-.field-meta { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
-.field-meta .count { white-space: nowrap; }
+.field .count { margin: 2px 0 0; text-align: right; font-size: var(--text-xs, 0.75rem); line-height: 1.2; color: var(--muted); white-space: nowrap; }
+.field .count:empty { display: none; }
 .section-title { font-size: var(--text-xl); margin: 0 0 var(--space-3); }
 .result { display: grid; gap: var(--space-3); }
 .prompt-out { margin: 0; padding: var(--space-4); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; }

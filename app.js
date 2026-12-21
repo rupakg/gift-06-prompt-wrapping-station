@@ -55,8 +55,9 @@ STEPS.forEach((s, i) => {
   const ta = mk("textarea", { id, rows: String(s.rows), maxlength: String(s.max), "aria-describedby": `${hintId} c-${s.key}`, spellcheck: "true" });
   inputs[s.key] = ta;
   const label = mk("label", { for: id }, mk("span", { class: "num", "aria-hidden": "true", text: String(i + 1) }), `${s.label}`, s.key === "task" ? mk("span", { class: "opt", text: " (start here)" }) : mk("span", { class: "opt", text: " (optional)" }));
-  const meta = mk("p", { class: "hint field-meta" }, mk("span", { id: hintId, text: s.hint }), mk("span", { id: `c-${s.key}`, class: "count" }));
-  form.insertBefore(mk("div", { class: "field" }, label, ta, meta), $("progress"));
+  const count = mk("p", { id: `c-${s.key}`, class: "count" });
+  const hint = mk("p", { id: hintId, class: "hint", text: s.hint });
+  form.insertBefore(mk("div", { class: "field" }, label, ta, count, hint), $("progress"));
 });
 
 function values() {
