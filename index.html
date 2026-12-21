@@ -1,24 +1,24 @@
 <!doctype html>
 <!-- Per-app edits: data-gift (gift number from series-config), data-skin, title/meta below, and the <main> content. -->
-<html lang="en" data-skin="warm" data-gift="1">
+<html lang="en" data-skin="utility" data-gift="6">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>APP NAME</title>
-  <meta name="description" content="REPLACE: one sentence on what this gift does.">
-  <meta name="theme-color" content="#FBF6EE">
+  <title>Prompt Wrapping Station</title>
+  <meta name="description" content="Fill in five short steps (role, context, task, format, constraints) and get a clear, well-structured prompt to copy. Nothing leaves your device.">
+  <meta name="theme-color" content="#F7F6F3">
 
-  <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
+  <!-- Open Graph and Twitter. Replace the gift-06-prompt-wrapping-station host after the Vercel URL exists.
        Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="APP NAME">
-  <meta property="og:description" content="REPLACE: one sentence on what this gift does.">
-  <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
-  <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
+  <meta property="og:title" content="Prompt Wrapping Station">
+  <meta property="og:description" content="Fill in five short steps (role, context, task, format, constraints) and get a clear, well-structured prompt to copy. Nothing leaves your device.">
+  <meta property="og:image" content="https://gift-06-prompt-wrapping-station.vercel.app/og/og.png">
+  <meta property="og:url" content="https://gift-06-prompt-wrapping-station.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="APP NAME">
-  <meta name="twitter:description" content="REPLACE: one sentence on what this gift does.">
-  <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <meta name="twitter:title" content="Prompt Wrapping Station">
+  <meta name="twitter:description" content="Fill in five short steps (role, context, task, format, constraints) and get a clear, well-structured prompt to copy. Nothing leaves your device.">
+  <meta name="twitter:image" content="https://gift-06-prompt-wrapping-station.vercel.app/og/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -33,18 +33,46 @@
   <main class="site-main" id="main" tabindex="-1">
     <div class="hero-band">
       <div class="container container--narrow">
+        <svg class="hero-art" viewBox="0 0 140 96" aria-hidden="true" focusable="false">
+          <rect class="layer l1" x="14" y="10" width="112" height="12" rx="6" fill="var(--accent)"/>
+          <rect class="layer l2" x="14" y="28" width="98" height="12" rx="6" fill="var(--accent)" opacity="0.8"/>
+          <rect class="layer l3" x="14" y="46" width="112" height="12" rx="6" fill="var(--accent)" opacity="0.6"/>
+          <rect class="layer l4" x="14" y="64" width="84" height="12" rx="6" fill="var(--accent)" opacity="0.4"/>
+          <rect class="layer l5" x="14" y="82" width="104" height="12" rx="6" fill="var(--accent)" opacity="0.25"/>
+        </svg>
         <p class="eyebrow" id="gift-eyebrow"></p>
-        <h1 class="fx-fade-rise" id="app-title">APP NAME</h1>
-        <p class="fx-fade-rise" style="--i: 1">REPLACE: what this gift does, in a sentence or two.</p>
+        <h1 class="fx-fade-rise" id="app-title">Prompt Wrapping Station</h1>
+        <p class="fx-fade-rise lede" style="--i: 1">A good prompt is a wrapped gift. Fill in five short steps and get a clear prompt you can copy into any AI tool.</p>
       </div>
     </div>
-    <div class="container container--narrow">
-      <!-- App content goes here -->
 
-      <p class="data-as-of" id="data-as-of" hidden></p>
+    <div class="container station">
+      <form class="card steps" id="steps" autocomplete="off" novalidate aria-label="Prompt steps">
+        <p class="hint" id="progress" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="card result" aria-labelledby="result-title">
+        <h2 id="result-title" class="section-title">Your wrapped prompt</h2>
+        <pre class="prompt-out" id="prompt-out" tabindex="0" aria-label="Wrapped prompt preview"></pre>
+        <div class="actions">
+          <button type="button" class="btn" id="copy-btn">Copy prompt</button>
+          <button type="button" class="btn btn--ghost" id="clear-btn">Clear all</button>
+        </div>
+        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
+        <textarea id="copy-fallback" class="sr-only" tabindex="-1" aria-hidden="true" readonly></textarea>
+        <p class="hint" id="results-vary"></p>
+        <p class="hint">Nothing you type is saved or sent anywhere. Leave out passwords, personal data and anything confidential, and check your organization's policy before pasting work content into an AI tool.</p>
+      </section>
+    </div>
+
+    <div class="container container--narrow">
+      <h2 class="section-title examples-title" id="examples-title">Before and after</h2>
+      <p class="lede">Three generic examples. Each starts as a one-line ask and ends as a wrapped prompt. Try one to fill the form, then change it to fit you.</p>
+      <div class="examples" id="examples"></div>
+      <p class="hint" id="results-vary-2"></p>
 
       <div class="share">
-        <button type="button" class="btn" id="share-btn">Share this gift</button>
+        <button type="button" class="btn btn--ghost" id="share-btn">Share this app</button>
         <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
         <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
       </div>
