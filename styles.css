@@ -17,6 +17,9 @@
 @keyframes wrap-in { from { transform: scaleX(0.05); opacity: 0; } to { transform: scaleX(1); } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+.start-hint { margin-top: var(--space-6); }
+.start-hint .lede { margin: 0; max-width: none; }
+.start-hint + .station { margin-top: var(--space-4); }
 .station { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
 @media (min-width: 56rem) {
   .station { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
