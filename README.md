@@ -1,5 +1,7 @@
 # Prompt Wrapping Station (Gift 6)
 
+![Prompt Wrapping Station preview](og/og.png)
+
 Fill in five short steps (role, context, task, format, constraints) and get a clear, well-structured prompt to copy into any AI tool. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
